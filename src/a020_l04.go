@@ -1,0 +1,14 @@
+package main
+
+import (
+	"encoding/hex"
+	"golang.org/x/crypto/ripemd160"
+	"hash"
+)
+
+func a020_l04() {
+	registry := map[int]func() hash.Hash{1: ripemd160.New}
+	h := registry[1]()
+	h.Write(message)
+	check(hex.EncodeToString(h.Sum(nil)) == "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc")
+}
